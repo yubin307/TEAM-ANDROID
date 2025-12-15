@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- [X1] XML 선언: 이 파일이 XML이고 UTF-8 인코딩이라는 뜻 -->
+
+<!-- [X2] ScrollView: 화면이 길어지면 스크롤 가능하게 해주는 컨테이너 -->
+<!-- [X3] match_parent: 부모(화면) 크기만큼 꽉 채움 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- [X4] LinearLayout: 자식 뷰들을 세로로 쌓기 -->
+    <!-- [X5] wrap_content: 내용만큼만 높이 -->
+    <!-- [X6] orientation=vertical: 위에서 아래로 배치 -->
+    <!-- [X7] padding=16dp: 바깥 여백(화면 밀도에 따라 보정되는 dp 단위) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- [X8] TextView(팀명 헤더): 가운데 정렬 + 굵게 + 큰 글씨 -->
+        <TextView
+            android:id="@+id/textTeamName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TEAM ANDROID"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="12dp" />
+
+        <!-- [X9] 라벨 TextView: 아래 입력칸이 뭔지 설명하는 용도 -->
+        <TextView
+            android:text="시급 (원)"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <!-- [X10] EditText: 시급 입력 -->
+        <!-- [X11] hint: 입력 전 안내문(회색) -->
+        <!-- [X12] inputType=number: 숫자 키보드 + 숫자 입력 유도 -->
+        <EditText
+            android:id="@+id/editHourlyWage"
+            android:hint="예) 10030"
+            android:inputType="number"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="일일 근무시간"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <!-- [X13] Spinner: 드롭다운 선택(코드에서 Adapter로 목록 연결됨) -->
+        <Spinner
+            android:id="@+id/spinnerDailyHours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="주당 근무일수"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Spinner
+            android:id="@+id/spinnerDaysPerWeek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="월 연장 근무시간"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Spinner
+            android:id="@+id/spinnerOvertimeHours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="주휴수당"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Spinner
+            android:id="@+id/spinnerHoliday"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="세금"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Spinner
+            android:id="@+id/spinnerTax"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="수습 여부"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <Spinner
+            android:id="@+id/spinnerProbation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <!-- [X14] Button: 클릭 이벤트 트리거(코드에서 setOnClickListener로 calcPay 실행) -->
+        <Button
+            android:id="@+id/btnCalc"
+            android:text="계산하기"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <!-- [X15] TextView: 결과 표시 영역 -->
+        <TextView
+            android:id="@+id/textResult"
+            android:text="결과가 여기에 표시됩니다"
+            android:textSize="16sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+    </LinearLayout>
+</ScrollView>
